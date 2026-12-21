@@ -50,11 +50,18 @@ async function handleCheckoutSession(
     'Unknown'
   const customerEmail = session.customer_details?.email || 'Unknown'
   const customerPhone = session.customer_details?.phone || null
+  // customer_details.name is the billing name (cardholder). The parcel goes
+  // to the name the customer entered with the shipping address.
+  const shippingName =
+    session.shipping_details?.name ||
+    session.collected_information?.shipping_details?.name ||
+    null
 
   // Helper to format Stripe addresses consistently
   const formatAddress = (addr: Stripe.Address | null | undefined) => {
     if (!addr) return null
-    return `${addr.line1 || ''}, ${addr.postal_code || ''} ${addr.city || ''}, ${addr.country || ''}`.trim()
+    const street = [addr.line1, addr.line2].filter(Boolean).join(', ')
+    return `${street}, ${addr.postal_code || ''} ${addr.city || ''}, ${addr.country || ''}`.trim()
   }
 
   const billingAddress =
@@ -82,6 +89,7 @@ async function handleCheckoutSession(
       customer_name: customerName,
       customer_phone: customerPhone,
       billing_address: billingAddress,
+      shipping_name: shippingName,
       shipping_address: shippingAddress,
       amount_total: session.amount_total,
       shipping_amount_cents: session.shipping_cost?.amount_total ?? null,
