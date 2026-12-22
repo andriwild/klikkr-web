@@ -403,3 +403,9 @@ verify_jwt = false
 # schützt sich über Turnstile-Verifikation + Honeypot.
 [functions.newsletter-signup]
 verify_jwt = false
+
+# app-events wird von der nativen Klikkr App ohne Supabase-Login aufgerufen
+# (anonyme Nutzungsstatistik). Schützt sich über strikte Validierung,
+# Grössenlimit (16 KB) und ein Tageslimit pro device_day_id.
+[functions.app-events]
+verify_jwt = false
