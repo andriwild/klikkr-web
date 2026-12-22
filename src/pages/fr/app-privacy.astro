@@ -17,7 +17,7 @@ import Layout from '../../layouts/Layout.astro';
           <p class="text-xl text-zinc-400 font-medium">Application Klikkr (Android & iOS)</p>
         </div>
         <div class="flex flex-wrap items-center gap-4 text-sm text-zinc-500 bg-zinc-900/50 p-4 rounded-xl border border-zinc-800/50">
-          <span>Date d'effet : 4 octobre 2026</span>
+          <span>Date d'effet : 22 décembre 2026</span>
           <span class="hidden sm:inline">•</span>
           <a href="mailto:support@klikkr.ch" class="hover:text-emerald-400 transition-colors">support@klikkr.ch</a>
         </div>
@@ -45,6 +45,7 @@ import Layout from '../../layouts/Layout.astro';
             L'application Klikkr est conçue selon une approche <strong class="text-emerald-400">« confidentialité d'abord »</strong>.
             L'application ne collecte, ne transmet ni ne stocke aucune donnée personnelle sur des serveurs externes.
             Il n'y a pas de comptes utilisateurs, pas de synchronisation cloud et pas de suivi analytique.
+            L'application envoie uniquement des statistiques d'utilisation anonymes, que vous pouvez désactiver (voir section 8).
           </p>
         </section>
 
@@ -53,7 +54,7 @@ import Layout from '../../layouts/Layout.astro';
           <p class="text-zinc-300 leading-relaxed">
             Toutes les données de match, les scores, les paramètres et les bracelets associés sont stockés
             <strong>exclusivement en local</strong> sur votre appareil.
-            Aucune donnée n'est transmise à des serveurs externes.
+            Ces données ne sont pas transmises à des serveurs externes.
           </p>
         </section>
 
@@ -136,25 +137,53 @@ import Layout from '../../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">8. Aucun partage avec des tiers</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">8. Statistiques d'utilisation anonymes</h2>
+          <p class="text-zinc-300 leading-relaxed">
+            Pour comprendre comment l'application est utilisée, par exemple quels sports sont joués et à quel moment, l'application envoie des événements d'utilisation anonymes à notre serveur :
+          </p>
+          <ul class="list-disc pl-6 space-y-1 text-zinc-300 leading-relaxed">
+            <li>Application ouverte</li>
+            <li>Match démarré, avec le sport, le mode de saisie, simple ou double et si le compte à rebours ou le mode tournoi est actif</li>
+            <li>Match terminé, avec le sport et la durée en minutes</li>
+            <li>Tournoi démarré, avec le sport</li>
+            <li>Display Mirror connecté</li>
+            <li>Klikkr associé</li>
+          </ul>
+          <p class="text-zinc-300 leading-relaxed">
+            S'y ajoutent l'heure de l'événement (avec le fuseau horaire), la plateforme (Android ou iOS), la version et la langue de l'application.
+          </p>
+          <p class="text-zinc-300 leading-relaxed">
+            Ne sont pas transmis : les noms, initiales, couleurs ou scores des joueurs, les adresses des bracelets, votre localisation, les identifiants publicitaires ou un identifiant permanent de l'appareil. Les événements ne portent qu'un identifiant aléatoire que l'appareil génère à nouveau chaque jour ; les événements de jours différents ne peuvent donc pas être rattachés au même appareil. Nous ne stockons pas votre adresse IP.
+          </p>
+          <p class="text-zinc-300 leading-relaxed">
+            Les événements sont stockés dans notre base de données chez Supabase Inc. et supprimés automatiquement après 13 mois. Vous pouvez désactiver ces statistiques à tout moment dans les paramètres de l'application, sous « Envoyer les statistiques d'utilisation » ; l'application n'envoie alors plus d'événements.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-zinc-50">9. Aucun partage avec des tiers</h2>
           <p class="text-zinc-300 leading-relaxed">
             L'application Klikkr ne partage aucune donnée avec des tiers. Aucun réseau
-            publicitaire, outil d'analyse, service de rapport d'erreurs ou autre service
-            tiers n'est intégré. Votre utilisation reste entièrement privée.
+            publicitaire, outil d'analyse tiers, service de rapport d'erreurs ou autre service
+            tiers n'est intégré. Les statistiques d'utilisation anonymes (section 8) sont
+            analysées uniquement par nous ; Supabase les stocke seulement pour notre compte.
+            Votre utilisation reste entièrement privée.
           </p>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">9. Suppression des données</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">10. Suppression des données</h2>
           <p class="text-zinc-300 leading-relaxed">
-            Comme toutes les données sont stockées exclusivement sur votre appareil,
-            il suffit de désinstaller l'application pour supprimer définitivement toutes les données associées.
-            Aucune donnée ne subsiste sur des serveurs externes.
+            Comme toutes les données de match sont stockées exclusivement sur votre appareil,
+            il suffit de désinstaller l'application pour les supprimer définitivement.
+            Seules les statistiques d'utilisation anonymes (section 8) subsistent sur des serveurs
+            externes ; elles ne peuvent être rattachées à aucune personne et sont supprimées
+            automatiquement après 13 mois.
           </p>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">10. Contact pour les questions de confidentialité</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">11. Contact pour les questions de confidentialité</h2>
           <p class="text-zinc-300 leading-relaxed">
             Pour toute question ou préoccupation relative à la protection des données, contactez-nous à tout moment :
           </p>
@@ -166,7 +195,7 @@ import Layout from '../../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4 pb-12">
-          <h2 class="text-2xl font-bold text-zinc-50">11. Modifications</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">12. Modifications</h2>
           <p class="text-zinc-300 leading-relaxed">
             Nous nous réservons le droit de modifier cette politique de confidentialité si nécessaire.
             La version actuelle est toujours disponible à cette adresse.

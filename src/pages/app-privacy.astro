@@ -17,7 +17,7 @@ import Layout from '../layouts/Layout.astro';
           <p class="text-xl text-zinc-400 font-medium">Klikkr Companion App (Android & iOS)</p>
         </div>
         <div class="flex flex-wrap items-center gap-4 text-sm text-zinc-500 bg-zinc-900/50 p-4 rounded-xl border border-zinc-800/50">
-          <span>Stand: 4. Oktober 2026</span>
+          <span>Stand: 22. Dezember 2026</span>
           <span class="hidden sm:inline">•</span>
           <a href="mailto:support@klikkr.ch" class="hover:text-emerald-400 transition-colors">support@klikkr.ch</a>
         </div>
@@ -45,6 +45,7 @@ import Layout from '../layouts/Layout.astro';
             Die Klikkr App verfolgt einen <strong class="text-emerald-400">Privacy-First-Ansatz</strong>.
             Die App erhebt, überträgt oder speichert keine personenbezogenen Daten auf externen Servern.
             Es gibt keine Benutzerkonten, keinen Cloud-Sync und kein Tracking.
+            Die App sendet lediglich eine anonyme Nutzungsstatistik, die Sie ausschalten können (siehe Ziffer 8).
           </p>
         </section>
 
@@ -53,7 +54,7 @@ import Layout from '../layouts/Layout.astro';
           <p class="text-zinc-300 leading-relaxed">
             Alle Spieldaten, Spielstände, Einstellungen und gekoppelten Armbänder werden
             <strong>ausschliesslich lokal</strong> auf Ihrem Gerät gespeichert.
-            Es findet keine Übertragung an externe Server statt.
+            Diese Daten werden nicht an externe Server übertragen.
           </p>
         </section>
 
@@ -135,25 +136,52 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">8. Keine Weitergabe an Dritte</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">8. Anonyme Nutzungsstatistik</h2>
+          <p class="text-zinc-300 leading-relaxed">
+            Um zu verstehen, wie die App genutzt wird, zum Beispiel welche Sportarten wann gespielt werden, sendet die App anonyme Nutzungsereignisse an unseren Server:
+          </p>
+          <ul class="list-disc pl-6 space-y-1 text-zinc-300 leading-relaxed">
+            <li>App geöffnet</li>
+            <li>Match gestartet, mit Sportart, Eingabemodus, Einzel oder Doppel und ob Countdown oder Turniermodus aktiv sind</li>
+            <li>Match beendet, mit Sportart und Spieldauer in Minuten</li>
+            <li>Turnier gestartet, mit Sportart</li>
+            <li>Display-Mirror verbunden</li>
+            <li>Klikkr gekoppelt</li>
+          </ul>
+          <p class="text-zinc-300 leading-relaxed">
+            Dazu kommen der Zeitpunkt des Ereignisses (mit Zeitzone), die Plattform (Android oder iOS), die App-Version und die Sprache der App.
+          </p>
+          <p class="text-zinc-300 leading-relaxed">
+            Nicht übertragen werden Namen, Initialen, Farben oder Spielstände der Spieler, Adressen der Armbänder, Ihr Standort, Werbe-IDs oder eine dauerhafte Gerätekennung. Die Ereignisse tragen nur eine zufällige Kennung, die das Gerät jeden Tag neu erzeugt; Ereignisse verschiedener Tage lassen sich so nicht demselben Gerät zuordnen. Ihre IP-Adresse speichern wir nicht.
+          </p>
+          <p class="text-zinc-300 leading-relaxed">
+            Die Ereignisse werden in unserer Datenbank bei Supabase Inc. gespeichert und nach 13 Monaten automatisch gelöscht. Sie können die Statistik jederzeit in den Einstellungen der App unter «Nutzungsstatistik senden» ausschalten; danach sendet die App keine Ereignisse mehr.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-zinc-50">9. Keine Weitergabe an Dritte</h2>
           <p class="text-zinc-300 leading-relaxed">
             Die Klikkr App gibt keinerlei Daten an Dritte weiter. Es sind keine
-            Werbenetzwerke, Analyse-Tools, Crash-Reporting-Dienste oder sonstige
-            Drittanbieter-Services integriert. Ihre Nutzung bleibt vollständig privat.
+            Werbenetzwerke, Analyse-Tools von Drittanbietern, Crash-Reporting-Dienste oder
+            sonstige Drittanbieter-Services integriert. Die anonyme Nutzungsstatistik (Ziffer 8)
+            werten nur wir selbst aus; Supabase speichert sie lediglich in unserem Auftrag.
+            Ihre Nutzung bleibt vollständig privat.
           </p>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">9. Datenlöschung</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">10. Datenlöschung</h2>
           <p class="text-zinc-300 leading-relaxed">
-            Da alle Daten ausschliesslich lokal auf Ihrem Gerät gespeichert werden,
-            genügt es, die App zu deinstallieren, um sämtliche Daten unwiderruflich zu löschen.
-            Es verbleiben keine Daten auf externen Servern.
+            Da alle Spieldaten ausschliesslich lokal auf Ihrem Gerät gespeichert werden,
+            genügt es, die App zu deinstallieren, um sie unwiderruflich zu löschen.
+            Auf externen Servern verbleibt einzig die anonyme Nutzungsstatistik (Ziffer 8);
+            sie lässt sich keiner Person zuordnen und wird nach 13 Monaten automatisch gelöscht.
           </p>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">10. Kontakt bei Datenschutzfragen</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">11. Kontakt bei Datenschutzfragen</h2>
           <p class="text-zinc-300 leading-relaxed">
             Bei Fragen oder Anliegen zum Datenschutz erreichen Sie uns jederzeit unter:
           </p>
@@ -165,7 +193,7 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4 pb-12">
-          <h2 class="text-2xl font-bold text-zinc-50">11. Änderungen</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">12. Änderungen</h2>
           <p class="text-zinc-300 leading-relaxed">
             Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen.
             Die aktuelle Version ist stets unter dieser Adresse abrufbar.

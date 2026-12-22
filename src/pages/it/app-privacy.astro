@@ -17,7 +17,7 @@ import Layout from '../../layouts/Layout.astro';
           <p class="text-xl text-zinc-400 font-medium">App Klikkr (Android & iOS)</p>
         </div>
         <div class="flex flex-wrap items-center gap-4 text-sm text-zinc-500 bg-zinc-900/50 p-4 rounded-xl border border-zinc-800/50">
-          <span>Data di entrata in vigore: 4 ottobre 2026</span>
+          <span>Data di entrata in vigore: 22 dicembre 2026</span>
           <span class="hidden sm:inline">•</span>
           <a href="mailto:support@klikkr.ch" class="hover:text-emerald-400 transition-colors">support@klikkr.ch</a>
         </div>
@@ -45,6 +45,7 @@ import Layout from '../../layouts/Layout.astro';
             L'app Klikkr è progettata con un approccio <strong class="text-emerald-400">«privacy first»</strong>.
             L'app non raccoglie, trasmette né memorizza dati personali su server esterni.
             Non ci sono account utente, nessuna sincronizzazione cloud e nessun tracciamento.
+            L'app invia soltanto statistiche di utilizzo anonime, che potete disattivare (vedi sezione 8).
           </p>
         </section>
 
@@ -53,7 +54,7 @@ import Layout from '../../layouts/Layout.astro';
           <p class="text-zinc-300 leading-relaxed">
             Tutti i dati delle partite, i punteggi, le impostazioni e i braccialetti associati vengono memorizzati
             <strong>esclusivamente in locale</strong> sul vostro dispositivo.
-            Nessun dato viene trasmesso a server esterni.
+            Questi dati non vengono trasmessi a server esterni.
           </p>
         </section>
 
@@ -134,25 +135,52 @@ import Layout from '../../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">8. Nessuna condivisione con terzi</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">8. Statistiche di utilizzo anonime</h2>
+          <p class="text-zinc-300 leading-relaxed">
+            Per capire come viene usata l'app, ad esempio quali sport vengono giocati e quando, l'app invia eventi di utilizzo anonimi al nostro server:
+          </p>
+          <ul class="list-disc pl-6 space-y-1 text-zinc-300 leading-relaxed">
+            <li>App aperta</li>
+            <li>Partita iniziata, con sport, modalità di inserimento, singolo o doppio e se il conto alla rovescia o la modalità torneo sono attivi</li>
+            <li>Partita terminata, con sport e durata in minuti</li>
+            <li>Torneo iniziato, con sport</li>
+            <li>Display Mirror collegato</li>
+            <li>Klikkr associato</li>
+          </ul>
+          <p class="text-zinc-300 leading-relaxed">
+            A questi si aggiungono l'ora dell'evento (con fuso orario), la piattaforma (Android o iOS), la versione e la lingua dell'app.
+          </p>
+          <p class="text-zinc-300 leading-relaxed">
+            Non vengono trasmessi nomi, iniziali, colori o punteggi dei giocatori, indirizzi dei braccialetti, la vostra posizione, ID pubblicitari né un identificativo permanente del dispositivo. Gli eventi portano solo un identificativo casuale che il dispositivo genera di nuovo ogni giorno; gli eventi di giorni diversi non possono quindi essere ricondotti allo stesso dispositivo. Non memorizziamo il vostro indirizzo IP.
+          </p>
+          <p class="text-zinc-300 leading-relaxed">
+            Gli eventi vengono memorizzati nella nostra banca dati presso Supabase Inc. e cancellati automaticamente dopo 13 mesi. Potete disattivare le statistiche in qualsiasi momento nelle impostazioni dell'app, alla voce «Invia statistiche di utilizzo»; da quel momento l'app non invia più eventi.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-zinc-50">9. Nessuna condivisione con terzi</h2>
           <p class="text-zinc-300 leading-relaxed">
             L'app Klikkr non condivide alcun dato con terzi. Non sono integrati reti
-            pubblicitarie, strumenti di analisi, servizi di segnalazione errori o altri
-            servizi di terze parti. Il vostro utilizzo rimane completamente privato.
+            pubblicitarie, strumenti di analisi di terze parti, servizi di segnalazione errori o
+            altri servizi di terze parti. Le statistiche di utilizzo anonime (sezione 8) vengono
+            analizzate solo da noi; Supabase le memorizza unicamente per nostro conto.
+            Il vostro utilizzo rimane completamente privato.
           </p>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">9. Cancellazione dei dati</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">10. Cancellazione dei dati</h2>
           <p class="text-zinc-300 leading-relaxed">
-            Poiché tutti i dati vengono memorizzati esclusivamente sul vostro dispositivo,
-            è sufficiente disinstallare l'app per eliminare definitivamente tutti i dati associati.
-            Nessun dato rimane su server esterni.
+            Poiché tutti i dati delle partite vengono memorizzati esclusivamente sul vostro dispositivo,
+            è sufficiente disinstallare l'app per eliminarli definitivamente.
+            Su server esterni rimangono solo le statistiche di utilizzo anonime (sezione 8), che non
+            possono essere ricondotte ad alcuna persona e vengono cancellate automaticamente dopo 13 mesi.
           </p>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">10. Contatto per questioni sulla privacy</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">11. Contatto per questioni sulla privacy</h2>
           <p class="text-zinc-300 leading-relaxed">
             Per qualsiasi domanda o dubbio sulla protezione dei dati, potete contattarci in qualsiasi momento:
           </p>
@@ -164,7 +192,7 @@ import Layout from '../../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4 pb-12">
-          <h2 class="text-2xl font-bold text-zinc-50">11. Modifiche</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">12. Modifiche</h2>
           <p class="text-zinc-300 leading-relaxed">
             Ci riserviamo il diritto di aggiornare questa informativa sulla privacy se necessario.
             La versione attuale è sempre disponibile a questo indirizzo.

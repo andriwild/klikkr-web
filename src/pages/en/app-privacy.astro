@@ -17,7 +17,7 @@ import Layout from '../../layouts/Layout.astro';
           <p class="text-xl text-zinc-400 font-medium">Klikkr Companion App (Android & iOS)</p>
         </div>
         <div class="flex flex-wrap items-center gap-4 text-sm text-zinc-500 bg-zinc-900/50 p-4 rounded-xl border border-zinc-800/50">
-          <span>Effective Date: October 4, 2026</span>
+          <span>Effective Date: December 22, 2026</span>
           <span class="hidden sm:inline">•</span>
           <a href="mailto:support@klikkr.ch" class="hover:text-emerald-400 transition-colors">support@klikkr.ch</a>
         </div>
@@ -45,6 +45,7 @@ import Layout from '../../layouts/Layout.astro';
             The Klikkr app is built with a <strong class="text-emerald-400">privacy-first approach</strong>.
             The app does not collect, transmit, or store any personal data on external servers.
             There are no user accounts, no cloud sync, and no tracking analytics.
+            The app only sends anonymous usage statistics, which you can turn off (see section 8).
           </p>
         </section>
 
@@ -53,7 +54,7 @@ import Layout from '../../layouts/Layout.astro';
           <p class="text-zinc-300 leading-relaxed">
             All match data, scores, settings, and paired wristbands are stored
             <strong>strictly locally</strong> on your device.
-            No data is transmitted to external servers.
+            This data is not transmitted to external servers.
           </p>
         </section>
 
@@ -133,25 +134,52 @@ import Layout from '../../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">8. No Third-Party Sharing</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">8. Anonymous Usage Statistics</h2>
+          <p class="text-zinc-300 leading-relaxed">
+            To understand how the app is used, for example which sports are played and when, the app sends anonymous usage events to our server:
+          </p>
+          <ul class="list-disc pl-6 space-y-1 text-zinc-300 leading-relaxed">
+            <li>App opened</li>
+            <li>Match started, with sport, input mode, singles or doubles, and whether the countdown or tournament mode is active</li>
+            <li>Match finished, with sport and duration in minutes</li>
+            <li>Tournament started, with sport</li>
+            <li>Display Mirror connected</li>
+            <li>Klikkr paired</li>
+          </ul>
+          <p class="text-zinc-300 leading-relaxed">
+            Each event also includes its time (with time zone), the platform (Android or iOS), the app version and the app language.
+          </p>
+          <p class="text-zinc-300 leading-relaxed">
+            We do not transmit player names, initials, colours or scores, wristband addresses, your location, advertising IDs or a permanent device identifier. Events only carry a random ID that the device generates anew every day, so events from different days cannot be linked to the same device. We do not store your IP address.
+          </p>
+          <p class="text-zinc-300 leading-relaxed">
+            The events are stored in our database at Supabase Inc. and deleted automatically after 13 months. You can turn the statistics off at any time in the app settings under “Send usage statistics”; the app then no longer sends any events.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-zinc-50">9. No Third-Party Sharing</h2>
           <p class="text-zinc-300 leading-relaxed">
             The Klikkr app does not share any data with third parties. There are no
-            ad networks, analytics tools, crash reporting services, or any other
-            third-party integrations. Your usage remains entirely private.
+            ad networks, third-party analytics tools, crash reporting services, or any other
+            third-party integrations. The anonymous usage statistics (section 8) are evaluated
+            only by us; Supabase merely stores them on our behalf. Your usage remains entirely
+            private.
           </p>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">9. Data Deletion</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">10. Data Deletion</h2>
           <p class="text-zinc-300 leading-relaxed">
-            Since all data is stored exclusively on your device,
-            simply uninstalling the app permanently deletes all associated data.
-            No data remains on external servers.
+            Since all match data is stored exclusively on your device,
+            simply uninstalling the app permanently deletes it.
+            Only the anonymous usage statistics (section 8) remain on external servers;
+            they cannot be linked to any person and are deleted automatically after 13 months.
           </p>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-zinc-50">10. Contact for Privacy Concerns</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">11. Contact for Privacy Concerns</h2>
           <p class="text-zinc-300 leading-relaxed">
             If you have any questions or concerns about privacy, you can reach us at any time:
           </p>
@@ -163,7 +191,7 @@ import Layout from '../../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4 pb-12">
-          <h2 class="text-2xl font-bold text-zinc-50">11. Changes</h2>
+          <h2 class="text-2xl font-bold text-zinc-50">12. Changes</h2>
           <p class="text-zinc-300 leading-relaxed">
             We reserve the right to update this privacy policy as needed.
             The current version is always available at this address.
