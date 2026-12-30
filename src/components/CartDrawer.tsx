@@ -20,7 +20,6 @@ export function CartDrawer({ lang = 'de' }: { lang?: Locale }) {
   const t = getTranslations(lang)
   const items = getCartItems()
   const [loading, setLoading] = useState(false)
-  const [newsletter, setNewsletter] = useState(false)
   const [shipTo, setShipTo] = useState<'CH' | 'ABROAD'>('CH')
 
   if (!isOpen) return null
@@ -33,11 +32,7 @@ export function CartDrawer({ lang = 'de' }: { lang?: Locale }) {
     })
     setLoading(true)
     try {
-      await initiateCheckout(
-        lang,
-        newsletter,
-        shipTo === 'ABROAD' ? 'INTL' : 'CH'
-      )
+      await initiateCheckout(lang, shipTo === 'ABROAD' ? 'INTL' : 'CH')
     } catch {
       setLoading(false)
     }
@@ -202,17 +197,6 @@ export function CartDrawer({ lang = 'de' }: { lang?: Locale }) {
               )}
             </div>
 
-            <label className="flex items-start gap-3 cursor-pointer group">
-              <input
-                type="checkbox"
-                checked={newsletter}
-                onChange={(e) => setNewsletter(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-zinc-600 bg-zinc-800 text-emerald-500 focus:ring-emerald-500/50 accent-emerald-500"
-              />
-              <span className="text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors">
-                {t.cart.newsletterOptIn}
-              </span>
-            </label>
             <button
               onClick={handleCheckout}
               disabled={loading}

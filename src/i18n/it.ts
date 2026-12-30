@@ -378,7 +378,6 @@ export const it: Translations = {
     title: 'Carrello',
     empty: 'Il tuo carrello è vuoto.',
     checkout: 'Vai alla cassa',
-    newsletterOptIn: 'Sì, voglio ricevere la newsletter di Klikkr',
     remove: 'Rimuovi',
     total: 'Totale',
     addedToCart: 'Aggiunto',
@@ -421,21 +420,6 @@ export const it: Translations = {
       holder: 'Supporti',
       accessory: 'Accessori',
     },
-  },
-
-  newsletter: {
-    badge: 'Newsletter',
-    title: 'Resta',
-    titleAccent: 'aggiornato',
-    description:
-      'Ricevi aggiornamenti su nuove funzionalità, consigli e offerte — direttamente nella tua casella di posta.',
-    placeholder: 'Il tuo indirizzo e-mail',
-    button: 'Iscriviti',
-    success: 'Sei iscritto/a! Grazie per il tuo interesse.',
-    alreadySubscribed: 'Sei già iscritto/a.',
-    error: 'Qualcosa è andato storto. Riprova.',
-    privacy:
-      'Rispettiamo la tua privacy. Cancellazione possibile in qualsiasi momento.',
   },
 
   footer: {

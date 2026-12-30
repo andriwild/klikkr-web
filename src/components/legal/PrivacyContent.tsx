@@ -10,7 +10,7 @@ function PrivacyDe() {
         <p className="text-zinc-400">
           Verantwortliche Stelle: Wild Tec, Inhaber Andri Rafael Wild, Im
           Baumgarten 4, 6252 Dagmersellen, Schweiz, UID: CHE-386.932.040,
-          support@klikkr.ch. Stand: 21. Oktober 2026
+          support@klikkr.ch. Stand: 30. Dezember 2026
         </p>
       </div>
 
@@ -30,12 +30,10 @@ function PrivacyDe() {
         <p className="leading-relaxed mt-4">
           Wir verarbeiten Personendaten auf folgenden Grundlagen: zur Erfüllung
           eines Vertrags oder vorvertraglicher Massnahmen (z.B.
-          Bestellabwicklung, Art. 6 Abs. 1 lit. b DSGVO), aufgrund Ihrer
-          Einwilligung (z.B. Newsletter, Art. 6 Abs. 1 lit. a DSGVO), zur
-          Erfüllung rechtlicher Pflichten (z.B. Buchführung, Art. 6 Abs. 1 lit.
-          c DSGVO) sowie aufgrund unseres berechtigten Interesses an einem
-          sicheren und stabilen Betrieb der Webseite (Art. 6 Abs. 1 lit. f
-          DSGVO).
+          Bestellabwicklung, Art. 6 Abs. 1 lit. b DSGVO), zur Erfüllung
+          rechtlicher Pflichten (z.B. Buchführung, Art. 6 Abs. 1 lit. c DSGVO)
+          sowie aufgrund unseres berechtigten Interesses an einem sicheren und
+          stabilen Betrieb der Webseite (Art. 6 Abs. 1 lit. f DSGVO).
         </p>
       </section>
 
@@ -100,29 +98,15 @@ function PrivacyDe() {
 
       <section>
         <h3 className="text-xl font-semibold text-zinc-50 mb-3">
-          6. Newsletter
+          6. E-Mails zu Ihrer Bestellung
         </h3>
         <p className="leading-relaxed">
-          Wenn Sie sich für unseren Newsletter anmelden (über das Formular auf
-          der Webseite oder die Checkbox im Warenkorb), verarbeiten wir Ihre
-          E-Mail-Adresse auf Grundlage Ihrer Einwilligung, um Ihnen
-          Informationen zu Klikkr Produkten und Neuigkeiten zuzusenden. Sie
-          können sich jederzeit abmelden, etwa über den Abmeldelink im
-          Newsletter oder per E-Mail an support@klikkr.ch. Nach der Abmeldung
-          löschen wir Ihre E-Mail-Adresse aus dem Verteiler.
-        </p>
-        <p className="leading-relaxed mt-4">
-          Für die Verwaltung und den Versand des Newsletters nutzen wir Brevo,
-          einen Dienst der Sendinblue GmbH, Köpenicker Strasse 126, 10179
-          Berlin, Deutschland. Ihre E-Mail-Adresse wird dazu an Brevo
-          übermittelt und dort gespeichert.
-        </p>
-        <p className="leading-relaxed mt-4">
-          Zum Schutz des Anmeldeformulars vor Missbrauch setzen wir Cloudflare
-          Turnstile ein, einen Dienst der Cloudflare Inc., 101 Townsend Street,
-          San Francisco, CA 94107, USA. Dabei werden technische Daten (z.B.
-          IP-Adresse und Browserinformationen) an Cloudflare übermittelt, um zu
-          prüfen, ob die Anmeldung durch einen Menschen erfolgt.
+          Wenn Sie bestellen, senden wir Ihnen eine Bestellbestätigung und nach
+          dem Versand den Lieferschein per E-Mail (Vertragserfüllung). Dafür
+          verarbeiten wir Ihre E-Mail-Adresse und Ihre Bestelldaten. Der Versand
+          läuft über unser eigenes Postfach bei der Hetzner Online GmbH,
+          Industriestr. 25, 91710 Gunzenhausen, Deutschland. Diese E-Mails
+          enthalten keine Werbung.
         </p>
       </section>
 
@@ -160,8 +144,8 @@ function PrivacyDe() {
           9. Datenübermittlung ins Ausland
         </h3>
         <p className="leading-relaxed">
-          Bei einzelnen der genannten Dienstleister (Stripe, GitHub, Cloudflare,
-          Supabase) können Personendaten in die USA oder in andere Drittstaaten
+          Bei einzelnen der genannten Dienstleister (Stripe, GitHub, Supabase)
+          können Personendaten in die USA oder in andere Drittstaaten
           übermittelt werden. Die Übermittlung stützt sich auf anerkannte
           Garantien, insbesondere das Swiss-U.S. bzw. EU-U.S. Data Privacy
           Framework oder die Standardvertragsklauseln der Europäischen
@@ -203,7 +187,7 @@ function PrivacyEn() {
         <p className="text-zinc-400">
           Controller: Wild Tec, owner Andri Rafael Wild, Im Baumgarten 4, 6252
           Dagmersellen, Switzerland, UID: CHE-386.932.040, support@klikkr.ch.
-          Last updated: October 21, 2026
+          Last updated: December 30, 2026
         </p>
       </div>
 
@@ -222,8 +206,7 @@ function PrivacyEn() {
         <p className="leading-relaxed mt-4">
           We process personal data on the following bases: for the performance
           of a contract or pre-contractual measures (e.g. order processing, Art.
-          6 para. 1 lit. b GDPR), based on your consent (e.g. newsletter, Art. 6
-          para. 1 lit. a GDPR), to comply with legal obligations (e.g.
+          6 para. 1 lit. b GDPR), to comply with legal obligations (e.g.
           accounting, Art. 6 para. 1 lit. c GDPR) and based on our legitimate
           interest in the secure and stable operation of the website (Art. 6
           para. 1 lit. f GDPR).
@@ -291,27 +274,15 @@ function PrivacyEn() {
 
       <section>
         <h3 className="text-xl font-semibold text-zinc-50 mb-3">
-          6. Newsletter
+          6. Emails about your order
         </h3>
         <p className="leading-relaxed">
-          If you sign up for our newsletter (via the form on the website or the
-          checkbox in the cart), we process your email address based on your
-          consent in order to send you information about Klikkr products and
-          news. You can unsubscribe at any time, for example via the unsubscribe
-          link in the newsletter or by email to support@klikkr.ch. After
-          unsubscribing, we delete your email address from the mailing list.
-        </p>
-        <p className="leading-relaxed mt-4">
-          We use Brevo, a service of Sendinblue GmbH, Köpenicker Strasse 126,
-          10179 Berlin, Germany, to manage and send the newsletter. Your email
-          address is transmitted to and stored by Brevo for this purpose.
-        </p>
-        <p className="leading-relaxed mt-4">
-          To protect the signup form against abuse, we use Cloudflare Turnstile,
-          a service of Cloudflare Inc., 101 Townsend Street, San Francisco, CA
-          94107, USA. Technical data (e.g. IP address and browser information)
-          is transmitted to Cloudflare to verify that the signup is performed by
-          a human.
+          When you place an order, we send you an order confirmation and, after
+          dispatch, the delivery note by email (performance of the contract).
+          For this we process your email address and your order data. The emails
+          are sent from our own mailbox hosted by Hetzner Online GmbH,
+          Industriestr. 25, 91710 Gunzenhausen, Germany. These emails contain no
+          advertising.
         </p>
       </section>
 
@@ -345,11 +316,11 @@ function PrivacyEn() {
           9. Data transfers abroad
         </h3>
         <p className="leading-relaxed">
-          Some of the service providers mentioned (Stripe, GitHub, Cloudflare,
-          Supabase) may transfer personal data to the USA or other third
-          countries. Such transfers are based on recognised safeguards, in
-          particular the Swiss-U.S. or EU-U.S. Data Privacy Framework or the
-          standard contractual clauses of the European Commission.
+          Some of the service providers mentioned (Stripe, GitHub, Supabase) may
+          transfer personal data to the USA or other third countries. Such
+          transfers are based on recognised safeguards, in particular the
+          Swiss-U.S. or EU-U.S. Data Privacy Framework or the standard
+          contractual clauses of the European Commission.
         </p>
       </section>
 

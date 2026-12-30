@@ -4,7 +4,6 @@ import { SmartwatchSection } from './components/SmartwatchSection'
 import { CheckoutSection } from './components/CheckoutSection'
 import { AppStorySections } from './components/AppStorySections'
 import { ReviewsStrip } from './components/ReviewsStrip'
-import { NewsletterSection } from './components/NewsletterForm'
 import type { Locale } from './i18n'
 
 // The app leads, the wristband is the backup: what the app does, that a
@@ -19,7 +18,6 @@ function App({ lang = 'de' }: { lang?: Locale }) {
       <SystemSection lang={lang} />
       <ReviewsStrip lang={lang} />
       <CheckoutSection lang={lang} />
-      <NewsletterSection lang={lang} />
     </>
   )
 }

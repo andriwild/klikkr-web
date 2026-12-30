@@ -83,12 +83,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const {
-      items,
-      lang = 'de',
-      newsletter = false,
-      region: rawRegion = 'CH',
-    } = await req.json()
+    const { items, lang = 'de', region: rawRegion = 'CH' } = await req.json()
 
     // Normalize region; anything other than the known regions falls back to CH.
     const region = rawRegion === 'INTL' ? 'INTL' : 'CH'
@@ -126,7 +121,6 @@ Deno.serve(async (req) => {
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
-      metadata: { newsletter: newsletter ? 'true' : 'false' },
       line_items: lineItems,
       // 3DS bei jeder Kartenzahlung erzwingen: verschiebt die Haftung für
       // Fraud-Disputes zum Kartenherausgeber (Liability Shift).

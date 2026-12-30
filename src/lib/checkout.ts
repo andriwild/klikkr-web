@@ -10,7 +10,6 @@ export type CheckoutRegion = 'CH' | 'INTL'
 
 export async function initiateCheckout(
   lang: Locale,
-  newsletter = false,
   region: CheckoutRegion = 'CH'
 ) {
   const items = getCartItems().map(({ product, quantity }) => ({
@@ -23,7 +22,7 @@ export async function initiateCheckout(
   const res = await fetch(CHECKOUT_FUNCTION_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ items, lang, newsletter, region }),
+    body: JSON.stringify({ items, lang, region }),
   })
 
   if (!res.ok) {

@@ -76,57 +76,11 @@ async function handleCheckoutSession(
     order_id: string
     created: boolean
   }
-  if (!created) {
-    console.log(`Order ${orderId} already recorded, event ignored`)
-    return new Response(JSON.stringify({ received: true }), { status: 200 })
-  }
-  console.log(`Order ${orderId} recorded`)
-
-  const customerEmail = session.customer_details?.email
-
-  // Newsletter opt-in: send Brevo double opt-in confirmation email.
-  // The contact only joins the list after clicking the confirmation link.
-  // Source: metadata.newsletter (CH flow) or client_reference_id (international payment link)
-  const newsletterOptIn =
-    session.metadata?.newsletter === 'true' ||
-    session.client_reference_id === 'newsletter_yes'
-  if (newsletterOptIn && customerEmail) {
-    const brevoApiKey = Deno.env.get('BREVO_API_KEY')
-    if (brevoApiKey) {
-      try {
-        const redirectionUrl =
-          session.locale && session.locale !== 'de'
-            ? 'https://klikkr.ch/en/newsletter-confirmed'
-            : 'https://klikkr.ch/newsletter-bestaetigt'
-        const brevoRes = await fetch(
-          'https://api.brevo.com/v3/contacts/doubleOptinConfirmation',
-          {
-            method: 'POST',
-            headers: {
-              'api-key': brevoApiKey,
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify({
-              email: customerEmail,
-              includeListIds: [5],
-              templateId: 1,
-              redirectionUrl,
-            }),
-          }
-        )
-        if (brevoRes.ok) {
-          console.log('Newsletter signup requested')
-        } else {
-          const body = await brevoRes.text()
-          console.error('Brevo API error:', body)
-        }
-      } catch (err) {
-        console.error('Brevo signup failed:', (err as Error).message)
-      }
-    }
-  }
-
+  console.log(
+    created
+      ? `Order ${orderId} recorded`
+      : `Order ${orderId} already recorded, event ignored`
+  )
   return new Response(JSON.stringify({ received: true }), { status: 200 })
 }
 

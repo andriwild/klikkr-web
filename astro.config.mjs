@@ -24,7 +24,7 @@ export default defineConfig({
       // Pages rendered with noindex must not be listed, otherwise Search
       // Console reports "Submitted URL marked noindex".
       filter: (page) =>
-        !/\/(thanks|newsletter-bestaetigt|newsletter-confirmed)\/$/.test(page),
+        !/\/thanks\/$/.test(page),
       serialize(item) {
         const path = new URL(item.url).pathname;
         if (Object.values(tableTennisPaths).includes(path)) {

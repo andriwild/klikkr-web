@@ -371,7 +371,6 @@ export const en: Translations = {
     title: 'Cart',
     empty: 'Your cart is empty.',
     checkout: 'Checkout',
-    newsletterOptIn: 'Yes, I want to receive the Klikkr newsletter',
     remove: 'Remove',
     total: 'Total',
     addedToCart: 'Added',
@@ -414,20 +413,6 @@ export const en: Translations = {
       holder: 'Holders',
       accessory: 'Accessories',
     },
-  },
-
-  newsletter: {
-    badge: 'Newsletter',
-    title: 'Stay in the',
-    titleAccent: 'Loop',
-    description:
-      'Get updates on new features, tips and offers — straight to your inbox.',
-    placeholder: 'Your email address',
-    button: 'Subscribe',
-    success: "You're subscribed! Thanks for your interest.",
-    alreadySubscribed: 'You are already subscribed.',
-    error: 'Something went wrong. Please try again.',
-    privacy: 'We respect your privacy. Unsubscribe anytime.',
   },
 
   footer: {
