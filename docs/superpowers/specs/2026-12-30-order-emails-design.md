@@ -127,7 +127,9 @@ replaces a cutoff date.
 ## Rollout (each step only with Andri's explicit yes)
 
 1. Migration. 2. Dashboard with `MAIL_REDIRECT_TO`. 3. Webhook. 4. Check SPF and
-   DKIM on a real test mail, fix DNS if needed. 5. Remove the redirect. 6. Newsletter
+   DKIM on a real test mail, fix DNS if needed. 5. Remove the redirect,
+   then resend the orders that the list marks with "Mail prüfen" (their mail went
+   only to the test address). 6. Newsletter
    removal, then delete the deployed function, its secrets and the Brevo contacts.
 
 ## Open

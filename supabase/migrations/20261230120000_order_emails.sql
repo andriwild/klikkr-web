@@ -19,6 +19,9 @@ create table public.order_emails (
   -- wurde: im Testbetrieb (MAIL_REDIRECT_TO) ist das nicht der Kunde.
   recipient text,
   sent_to text,
+  -- Verschickt, aber nur an die Testadresse: Der Kunde hat nichts erhalten.
+  test_only boolean not null
+    generated always as (status = 'sent' and sent_to is distinct from recipient) stored,
   attempts integer not null default 0,
   next_attempt_at timestamptz not null default now(),
   claimed_at timestamptz,
