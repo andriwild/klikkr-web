@@ -1,6 +1,12 @@
 // This enables autocomplete, go to definition, etc. in a Deno environment
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'npm:stripe@^14.0.0'
+import {
+  buildItemsPayload,
+  buildOrderPayload,
+  paymentIntentIdOf,
+  type RiskSignals,
+} from './order.ts'
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') as string, {
   apiVersion: '2024-11-20.acacia',
@@ -22,7 +28,9 @@ function getSupabase(): SupabaseClient | null {
 }
 
 // Risk-Signale der Zahlung von Stripe holen (Radar-Einstufung + 3DS-Resultat)
-async function getRiskSignals(paymentIntentId: string | null) {
+async function getRiskSignals(
+  paymentIntentId: string | null
+): Promise<RiskSignals> {
   let riskLevel: string | null = null
   let threeDSecure: string | null = null
   if (!paymentIntentId) return { riskLevel, threeDSecure }
@@ -44,119 +52,37 @@ async function handleCheckoutSession(
   session: Stripe.Checkout.Session,
   supabase: SupabaseClient
 ): Promise<Response> {
-  const customerName =
-    session.customer_details?.name ||
-    session.collected_information?.shipping_details?.name ||
-    'Unknown'
-  const customerEmail = session.customer_details?.email || 'Unknown'
-  const customerPhone = session.customer_details?.phone || null
-  // customer_details.name is the billing name (cardholder). The parcel goes
-  // to the name the customer entered with the shipping address.
-  const shippingName =
-    session.shipping_details?.name ||
-    session.collected_information?.shipping_details?.name ||
-    null
+  // Zuerst alles von Stripe laden, dann in einer Transaktion speichern. So
+  // gibt es keine Bestellung ohne Positionen, und Stripe darf jederzeit
+  // wiederholen: record_order() ist pro Session nur einmal wirksam.
+  const risk = await getRiskSignals(paymentIntentIdOf(session))
+  const lineItems = await stripe.checkout.sessions
+    .listLineItems(session.id, { limit: 100 })
+    .autoPagingToArray({ limit: 1000 })
 
-  // Helper to format Stripe addresses consistently
-  const formatAddress = (addr: Stripe.Address | null | undefined) => {
-    if (!addr) return null
-    const street = [addr.line1, addr.line2].filter(Boolean).join(', ')
-    return `${street}, ${addr.postal_code || ''} ${addr.city || ''}, ${addr.country || ''}`.trim()
-  }
-
-  const billingAddress =
-    formatAddress(session.customer_details?.address) ||
-    'Keine Rechnungsadresse hinterlegt'
-  const shippingAddress =
-    formatAddress(
-      session.shipping_details?.address ||
-        session.collected_information?.shipping_details?.address
-    ) || 'Keine Lieferadresse hinterlegt'
-
-  const paymentIntentId =
-    typeof session.payment_intent === 'string'
-      ? session.payment_intent
-      : (session.payment_intent?.id ?? null)
-  const { riskLevel, threeDSecure } = await getRiskSignals(paymentIntentId)
-
-  // 1. Save the order to DB and get the generated order UUID
-  const { data: orderData, error: orderError } = await supabase
-    .from('orders')
-    .insert({
-      stripe_session_id: session.id,
-      payment_intent_id: paymentIntentId,
-      customer_email: customerEmail,
-      customer_name: customerName,
-      customer_phone: customerPhone,
-      billing_address: billingAddress,
-      shipping_name: shippingName,
-      shipping_address: shippingAddress,
-      amount_total: session.amount_total,
-      shipping_amount_cents: session.shipping_cost?.amount_total ?? null,
-      currency: session.currency,
-      payment_status: session.payment_status,
-      risk_level: riskLevel,
-      three_d_secure: threeDSecure,
-      created_at: new Date().toISOString(),
+  const { data, error } = await supabase
+    .rpc('record_order', {
+      p_order: buildOrderPayload(session, risk),
+      p_items: buildItemsPayload(lineItems),
     })
-    .select('id')
     .single()
 
-  if (orderError) {
-    console.error('Error inserting order:', orderError.message)
+  if (error) {
+    console.error('Error recording order:', error.code, error.message)
     return new Response('Database error', { status: 500 })
   }
 
-  console.log(`Order saved for ${customerEmail} with ID: ${orderData.id}`)
-
-  // 2. Fetch Line Items from Stripe (they are not fully included in the session object by default)
-  const lineItems = await stripe.checkout.sessions.listLineItems(session.id)
-
-  // 3. Loop through Line Items, create/update Product and insert Order Item
-  for (const item of lineItems.data) {
-    // Stripe Product ID als SKU (Stock Keeping Unit) nutzen
-    const sku =
-      typeof item.price?.product === 'string'
-        ? item.price.product
-        : 'unknown-sku'
-
-    // 3a. Produkt in DB anlegen oder aktualisieren (Upsert anhand der SKU)
-    const { data: productData, error: productError } = await supabase
-      .from('products')
-      .upsert(
-        {
-          name: item.description || 'Unbekanntes Produkt',
-          sku: sku,
-          unit: 'Stk.', // Standardwert
-        },
-        { onConflict: 'sku' }
-      ) // <- Verhindert Duplikate, wenn das Produkt schon existiert
-      .select('id')
-      .single()
-
-    if (productError) {
-      console.error('Error upserting product:', productError.message)
-      continue // Wir machen mit dem nächsten Item weiter
-    }
-
-    // 3b. Bestellposition (Order Item) speichern
-    const quantity = item.quantity || 1
-    // Der Preis in Cents für 1 Stück (amount_total des Items geteilt durch Menge)
-    const unitPriceCents = Math.round(item.amount_total / quantity)
-
-    const { error: itemError } = await supabase.from('order_items').insert({
-      order_id: orderData.id, // Verknüpfung zur gerade erstellten Order
-      product_id: productData.id, // Verknüpfung zum Produkt
-      quantity: quantity,
-      unit_price_cents: unitPriceCents,
-    })
-
-    if (itemError) {
-      console.error('Error inserting order item:', itemError.message)
-    }
+  const { order_id: orderId, created } = data as {
+    order_id: string
+    created: boolean
   }
+  if (!created) {
+    console.log(`Order ${orderId} already recorded, event ignored`)
+    return new Response(JSON.stringify({ received: true }), { status: 200 })
+  }
+  console.log(`Order ${orderId} recorded`)
 
-  console.log(`Order Items saved for Session ${session.id}`)
+  const customerEmail = session.customer_details?.email
 
   // Newsletter opt-in: send Brevo double opt-in confirmation email.
   // The contact only joins the list after clicking the confirmation link.
@@ -164,7 +90,7 @@ async function handleCheckoutSession(
   const newsletterOptIn =
     session.metadata?.newsletter === 'true' ||
     session.client_reference_id === 'newsletter_yes'
-  if (newsletterOptIn && customerEmail !== 'Unknown') {
+  if (newsletterOptIn && customerEmail) {
     const brevoApiKey = Deno.env.get('BREVO_API_KEY')
     if (brevoApiKey) {
       try {
@@ -190,7 +116,7 @@ async function handleCheckoutSession(
           }
         )
         if (brevoRes.ok) {
-          console.log(`Newsletter signup for ${customerEmail}`)
+          console.log('Newsletter signup requested')
         } else {
           const body = await brevoRes.text()
           console.error('Brevo API error:', body)
@@ -280,17 +206,21 @@ Deno.serve(async (req) => {
     return new Response('Webhook secret or signature missing', { status: 400 })
   }
 
+  let event: Stripe.Event
   try {
-    const body = await req.text()
-    // Verify the webhook request
-    const event = await stripe.webhooks.constructEventAsync(
-      body,
+    event = await stripe.webhooks.constructEventAsync(
+      await req.text(),
       signature,
       webhookSecret,
       undefined,
       cryptoProvider
     )
+  } catch (err) {
+    console.error(`Webhook signature error: ${(err as Error).message}`)
+    return new Response('Invalid signature', { status: 400 })
+  }
 
+  try {
     const supabase = getSupabase()
     if (!supabase) {
       return new Response('Server configuration error', { status: 500 })
@@ -367,6 +297,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     const error = err as Error
     console.error(`Webhook Error: ${error.message}`)
-    return new Response('Webhook Error', { status: 400 })
+    // Stripe wiederholt das Event bei jedem Status ausser 2xx.
+    return new Response('Webhook Error', { status: 500 })
   }
 })
